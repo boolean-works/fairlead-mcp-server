@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Fairlead cover</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root { --bg:#111110; --panel:#191918; --ink:#eeeeec; --soft:#b5b3ad; --amber:#ffc53d; --amber2:#ffca16; --rule:#3b3a37; --green:#71d083; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans", -apple-system, Helvetica, Arial, sans-serif; overflow: hidden; position: relative;
+    background-image: radial-gradient(900px 520px at 12% -8%, rgba(255,197,61,.16), transparent 70%), radial-gradient(700px 420px at 100% 100%, rgba(117,199,240,.07), transparent 70%); }
+  .rope { position: absolute; inset: 0; pointer-events: none; }
+  .browser { position: absolute; background: var(--bg); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); outline: 1px solid var(--rule); }
+  .browser .bar { height: 34px; background: #222221; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--rule); }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a4946; display: block; }
+  .browser .bar span { margin-left: 12px; font: 12px "IBM Plex Mono", ui-monospace, monospace; color: var(--soft); }
+  .browser img, .phone img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 10px; background: #2a2927; border-radius: 34px; box-shadow: 0 30px 70px rgba(0,0,0,.55); outline: 1px solid #45433f; }
+  .phone .scr { overflow: hidden; border-radius: 24px; background: var(--bg); }
+  .eyebrow { font: 500 14px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+  .chip { display: inline-flex; align-items: center; padding: 7px 14px; background: rgba(255,197,61,.08); border: 1px solid rgba(255,197,61,.35); border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .ep { display: inline-block; margin-top: 26px; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,197,61,.4); background: #1a1916; font: 15px "IBM Plex Mono", monospace; color: var(--amber); }
+  h1 { font-weight: 700; letter-spacing: -.03em; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 44) => `<div style="display:flex;align-items:center;gap:12px">
+  <svg width="${s}" height="${s}" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.5" fill="none" stroke="#ffc53d" stroke-width="3.2"/><path d="M2.5 24.5 29.5 7.5" stroke="#eeeeec" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <div style="font-size:${Math.round(s * 0.62)}px;font-weight:600;letter-spacing:-.01em">Fairlead</div></div>`
+const browser = (img, style, h, url = "fairlead-mcp-server.vercel.app") => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div style="position:absolute;left:88px;top:64px;right:88px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(38)}<p style="font:14px 'IBM Plex Mono',monospace;color:var(--soft)">${code} · booleanworks.com</p></div>
+    <h1 style="font-size:54px;line-height:1.1;margin-top:38px;max-width:1320px">${title}</h1>
+    <p style="font-size:21px;line-height:1.5;margin-top:16px;color:var(--soft);max-width:1240px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div style="position:absolute;left:84px;top:96px;width:520px">
+    ${mark(52)}
+    <p class="eyebrow" style="margin-top:56px">Remote MCP server · Next.js · TypeScript</p>
+    <h1 style="font-size:56px;line-height:1.05;margin-top:18px">Let AI assistants book appointments, with the person in charge.</h1>
+    <p style="font-size:20px;line-height:1.5;margin-top:26px;color:var(--soft)">A sample clinic's diary as MCP tools: read-only by default, every booking and cancellation waits for a yes. Docs and a browser playground included.</p>
+    <div class="ep">/api/mcp · Streamable HTTP</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px"><span class="chip">Two-step writes</span><span class="chip">Private demo sandboxes</span><span class="chip">Official MCP SDK</span></div>
+  </div>
+  ${browser("desktop-story", "left:672px;top:96px;width:848px", 520)}
+  ${browser("desktop-docs-tools", "left:752px;top:664px;width:768px", 430)}
+  ${phone("mobile-story", "left:600px;top:556px;width:236px", 470)}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `
+  <div style="position:absolute;left:56px;top:${og ? 64 : 84}px;width:${og ? 430 : 470}px">
+    ${mark(og ? 36 : 42)}
+    <p class="eyebrow" style="margin-top:${og ? 34 : 46}px;font-size:13px">Remote MCP server</p>
+    <h1 style="font-size:${og ? 42 : 48}px;line-height:1.06;margin-top:14px">Your booking system, ready for AI assistants.</h1>
+    <p style="font-size:${og ? 17 : 19}px;line-height:1.5;margin-top:18px;color:var(--soft)">Read-only first, confirm before writes. Try it in the browser.</p>
+  </div>
+  ${browser("desktop-story", `left:${og ? 516 : 572}px;top:${og ? 64 : 84}px;width:${og ? 640 : 680}px`, og ? 404 : 450)}
+  ${phone("mobile-log", `left:${og ? 968 : 1040}px;top:${og ? 250 : 300}px;width:${og ? 188 : 204}px`, og ? 330 : 400)}`
+} else if (mode === "dribbble") {
+  html = `
+  ${browser("desktop-home", "left:66px;top:84px;width:960px", 600)}
+  ${browser("desktop-log", "left:170px;top:664px;width:880px", 470)}
+  ${phone("mobile-story", "left:1110px;top:84px;width:400px", 780)}
+  <div style="position:absolute;left:1112px;top:980px">${mark(52)}</div>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${browser(q.get("shot"), "left:92px;top:356px;width:1416px", 790)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 462}px;top:${i === 1 ? 340 : 380}px;width:378px`, 760)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>
