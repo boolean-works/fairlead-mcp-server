@@ -118,7 +118,7 @@ Mobile, measured on the live site:
 |---|---|---|---|---|
 | `/` | 100 | 100 | 100 | 100 |
 | `/docs` | 100 | 100 | 100 | 100 |
-| `/playground` | 98 | 100 | 100 | 100 |
+| `/playground` | 99 | 100 | 100 | 100 |
 
 ## Limits, stated plainly
 
